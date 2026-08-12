@@ -15,7 +15,7 @@ export default function Navbar() {
         </div>
         <Link
           href="/leads"
-          className="rounded-full bg-pasture-800 text-milk-100 px-5 py-2.5 text-sm font-semibold hover:bg-pasture-700 transition-colors"
+          className="rounded-full bg-pasture-800 text-milk-100 px-5 py-2.5 text-sm font-semibold hover:bg-pasture-700 hover:animate-jump active:scale-95 transition-colors"
         >
           Become a Stockist
         </Link>

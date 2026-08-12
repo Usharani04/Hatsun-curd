@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useToast } from '@/components/Toast'
 
 const inquiryTypes = ['Retail Stockist', 'Distributor', 'Catering / Bulk Order', 'Other']
 
@@ -14,6 +15,7 @@ const initialForm = {
 }
 
 export default function LeadForm() {
+  const showToast = useToast()
   const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle') // idle | submitting | success | error
@@ -37,7 +39,10 @@ export default function LeadForm() {
     ev.preventDefault()
     const validationErrors = validate()
     setErrors(validationErrors)
-    if (Object.keys(validationErrors).length > 0) return
+    if (Object.keys(validationErrors).length > 0) {
+      showToast('Please fix the highlighted fields', 'error')
+      return
+    }
 
     setStatus('submitting')
     try {
@@ -49,8 +54,10 @@ export default function LeadForm() {
       if (!res.ok) throw new Error('Request failed')
       setStatus('success')
       setForm(initialForm)
+      showToast("Thanks! We've got your details.")
     } catch (err) {
       setStatus('error')
+      showToast('Something went wrong. Please try again.', 'error')
     }
   }
 
@@ -162,7 +169,7 @@ export default function LeadForm() {
       <button
         type="submit"
         disabled={status === 'submitting'}
-        className="w-full rounded-full bg-clay-600 text-milk-100 py-3.5 font-semibold hover:bg-clay-700 transition-colors disabled:opacity-60"
+        className="w-full rounded-full bg-clay-600 text-milk-100 py-3.5 font-semibold hover:bg-clay-700 active:scale-95 transition-all disabled:opacity-60"
       >
         {status === 'submitting' ? 'Sending…' : 'Send My Details'}
       </button>

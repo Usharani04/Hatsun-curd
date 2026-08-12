@@ -1,6 +1,7 @@
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import LeadForm from '@/components/LeadForm'
+import ScrollProgress from '@/components/ScrollProgress'
 
 export const metadata = {
   title: 'Partner With Hatsun Curd — Get In Touch',
@@ -9,6 +10,7 @@ export const metadata = {
 export default function LeadsPage() {
   return (
     <>
+      <ScrollProgress />
       <Navbar />
       <section className="bg-grass-fade">
         <div className="max-w-4xl mx-auto px-6 py-16 md:py-20 text-center">
